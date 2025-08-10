@@ -1,24 +1,29 @@
 """
     Weather Module
-        
+
     Functions
-    
+
         get_lat_lon(city)
             return lattitude and longitude of given city or False if city not available
         get_temprature(lat, lon)
             return temprature dict or empty dictionary if city data not available
             temprature dict = {
-               
+
                 "name": name,
                 "temp": temp,
                 "desc": desc,
-                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png" 
+                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png"
             }
-            
+
 """
 
 import requests
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_KEY = os.getenv("OPENWEATHERMAP_API_KEY")
 
 def get_lat_lon(city):
     """
@@ -28,7 +33,7 @@ def get_lat_lon(city):
     url = "https://api.openweathermap.org/data/2.5/weather"
     parameters = {
         "q": city,
-        "appid": "c36e95b1d9dac939f9118cfb934fa6c5"
+        "appid": API_KEY
     }
     resp = requests.get(url, params=parameters)
     if resp.status_code == 200:
@@ -40,7 +45,7 @@ def get_lat_lon(city):
         except:
             return False
     return False
-        
+
 
 def get_temprature(lat, lon):
     """return temprature dict or empty dictionary if city data not available
@@ -49,7 +54,7 @@ def get_temprature(lat, lon):
                 "name": name,
                 "temp": temp,
                 "desc": desc,
-                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png" 
+                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png"
             }
     """
     url = "https://api.openweathermap.org/data/2.5/weather"
@@ -58,7 +63,7 @@ def get_temprature(lat, lon):
         "lat": lat,
         "lon": lon,
         "units": "metric",
-        "appid":   "c36e95b1d9dac939f9118cfb934fa6c5"
+        "appid":   API_KEY
     }
     resp = requests.get(url, params=parameters)
     if resp.status_code == 200:
@@ -72,7 +77,7 @@ def get_temprature(lat, lon):
                 "name": name,
                 "temp": temp,
                 "desc": desc,
-                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png" 
+                "icon": f"https://openweathermap.org/img/wn/{icon}@4x.png"
             }
         except Exception as e:
             print("Error!", e)
@@ -81,9 +86,8 @@ def get_temprature(lat, lon):
         print("\nSomething Went Wrong")
         print(f"Status Code: {resp.status_code} {resp.reason}")
         return {}
-    
+
 if __name__ == "__main__":
-    os.system("cls")
     print("\n\n\n")
     city = input("Enter City Name: ".rjust(50))
     coord = get_lat_lon(city)
